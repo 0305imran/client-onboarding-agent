@@ -1,0 +1,59 @@
+# Data contract: the canonical shape every onboarded client file must reach.
+# The contract is the single source of truth for the agent (what to map to),
+# the quality checks (what "good" means) and the PRD (what we promise downstream).
+name: client_transactions
+version: 1
+owner: "Client Data Onboarding product (prototype)"
+description: >
+  One row per client transaction, after mapping, transformation and validation.
+
+fields:
+  - name: transaction_id
+    type: string
+    required: true
+    unique: true
+    description: Unique identifier of the transaction in the client's own system.
+
+  - name: transaction_date
+    type: date
+    required: true
+    min: "2020-01-01"      # catches placeholder dates such as 1970-01-01
+    max: "2026-12-31"
+    description: Date the transaction was posted.
+
+  - name: amount
+    type: decimal
+    required: true
+    min: 0
+    description: >
+      Amount in major currency units (dollars, not cents). Clients that send
+      minor units (cents) are converted by a transform.
+
+  - name: currency
+    type: string
+    required: true
+    allowed: [USD, EUR, GBP, INR]
+    description: ISO 4217 currency code (matching is case-insensitive).
+
+  - name: store_id
+    type: string
+    required: false
+    description: Store, outlet or branch code.
+
+  - name: product_category
+    type: string
+    required: false
+    allowed: [grocery, apparel, electronics, home, beauty]
+    description: High-level product category (matching is case-insensitive).
+
+  - name: customer_ref
+    type: string
+    required: false
+    description: >
+      Pseudonymous customer identifier supplied by the client. Never a name,
+      email address, phone number or card number.
+
+# Privacy policy enforced in code (src/pii.py), not just documented here.
+pii_policy:
+  action: exclude          # PII/PCI columns are dropped from the canonical output
+  reviewer_can_override: false

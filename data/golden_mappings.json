@@ -1,0 +1,45 @@
+{
+  "client_a.csv": {
+    "txn_id": "transaction_id",
+    "txn_date": "transaction_date",
+    "amt": "amount",
+    "ccy": "currency",
+    "store": "store_id",
+    "category": "product_category",
+    "cust_email": "__EXCLUDE__",
+    "cust_name": "__EXCLUDE__"
+  },
+  "client_b.csv": {
+    "TransactionNumber": "transaction_id",
+    "PostedOn": "transaction_date",
+    "TotalAmount": "amount",
+    "CurrencyCode": "currency",
+    "Outlet": "store_id",
+    "Dept": "product_category",
+    "ShopperID": "customer_ref",
+    "ShopperName": "__EXCLUDE__",
+    "ShopperPhone": "__EXCLUDE__"
+  },
+  "client_c.csv": {
+    "id": "transaction_id",
+    "date": "transaction_date",
+    "value_cents": "amount",
+    "cur": "currency",
+    "loc_code": "store_id",
+    "item_group": "product_category",
+    "member_no": "customer_ref",
+    "notes": "__EXCLUDE__"
+  },
+  "client_d.csv": {
+    "doc_ref": "transaction_id",
+    "booking_dt": "transaction_date",
+    "gross": "amount",
+    "iso_cur": "currency",
+    "branch_cd": "store_id",
+    "line_of_business": "product_category",
+    "loyalty_hash": "customer_ref",
+    "buyer_mail": "__EXCLUDE__",
+    "remarks": "__EXCLUDE__",
+    "payment_ref": "__EXCLUDE__"
+  }
+}
